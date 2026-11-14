@@ -35,7 +35,7 @@ function useAnchorScroll(onJump) {
       // Запоминаем место для стрелки «назад» у кнопок в «Контакты» и у пунктов меню (бургер и ссылки на ПК);
       // если цель и так почти рядом, стрелка не нужна
       const fromMenu = !!link.closest('.hero__nav')
-      if ((hash === '#contacts' || fromMenu) && target.getBoundingClientRect().top > 100) {
+      if ((hash === '#contacts' || hash === '#pricing' || fromMenu) && target.getBoundingClientRect().top > 100) {
         jumpRef.current?.(window.scrollY)
         // Отступ подвала нужен до начала прокрутки, иначе страница остановится выше и стрелка закроет текст
         document.body.classList.add('has-back-btn')
