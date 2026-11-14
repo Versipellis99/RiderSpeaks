@@ -12,6 +12,7 @@ import Dictionary from './components/Dictionary.jsx'
 import Pricing from './components/Pricing.jsx'
 import Contacts from './components/Contacts.jsx'
 import Footer from './components/Footer.jsx'
+import CookieNotice from './components/CookieNotice.jsx'
 
 // Переходы по якорям (#contacts, #pricing...) одинаково на ПК и на тач-устройствах.
 // onJump(y) вызывается, когда переход ведёт вниз по кнопке в «Контакты» или по пункту меню:
@@ -132,6 +133,7 @@ export default function App() {
         <Contacts />
       </main>
       <Footer />
+      <CookieNotice />
     </>
   )
 }

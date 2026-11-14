@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // Сайт публикуется на GitHub Pages в подпапке: https://versipellis99.github.io/RiderSpeaks/
-  base: '/RiderSpeaks/',
+  // Сайт открывается на своём домене https://riderspeaks.ru/ (корень, поэтому base: '/')
+  base: '/',
   plugins: [react()],
 })
