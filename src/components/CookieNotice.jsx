@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import PrivacyLinks from './PrivacyLinks.jsx'
 
 const METRIKA_ID = 114254741
 const STORAGE_KEY = 'cookie-consent'
@@ -66,6 +67,7 @@ export default function CookieNotice() {
         Сайт использует cookie и Яндекс Метрику, чтобы понимать, как им пользуются. Данные
         обезличены.
       </p>
+      <PrivacyLinks />
       <div className="cookie__actions">
         <button type="button" className="cookie__btn cookie__btn--main" onClick={() => answer('yes')}>
           Принять

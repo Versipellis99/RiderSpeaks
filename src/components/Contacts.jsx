@@ -1,15 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import footerPhoto from '../assets/media/footer-photo.webp'
+import PrivacyLinks from './PrivacyLinks.jsx'
 
-const stroke = {
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.6,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-}
-
-const TELEGRAM = 'https://t.me/DariaTTC'
+const TRIAL_FORM = 'https://forms.yandex.ru/u/69660dfe95add5214ee1d10f'
 const EMAIL = 'dariaborisovattc@gmail.com'
 
 // Копирование в буфер. navigator.clipboard работает только по https и на localhost,
@@ -58,8 +51,8 @@ function EmailCopy() {
 
 const GROUP = { label: 'Блог о конном мире', href: 'https://t.me/daria_teatimeclub' }
 
-// Telegram вынесен в главную кнопку, поэтому среди ссылок его нет
 const SOCIALS = [
+  { name: 'Telegram', href: 'https://t.me/DariaTTC' },
   { name: 'Instagram', href: 'https://instagram.com/daria_teatimeclub' },
   { name: 'ВКонтакте', href: 'https://vk.ru/club241698666' },
 ]
@@ -79,19 +72,19 @@ export default function Contacts() {
             </div>
 
             <div className="contacts__actions">
-              <a className="btn btn-primary contacts__tg" href={TELEGRAM} {...externalProps}>
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                  <path d="M21 4 3 11l5.5 2L10 19l3-4 5 4z M8.5 13 21 4" {...stroke} />
-                </svg>
-                Написать в Telegram
-              </a>
-
               <div className="contacts__socials">
                 {SOCIALS.map((s) => (
                   <a className="btn contacts__social" key={s.name} href={s.href} {...externalProps}>
                     {s.name}
                   </a>
                 ))}
+              </div>
+
+              <div className="contacts__trial">
+                <a className="btn btn-primary contacts__trial-button" href={TRIAL_FORM} {...externalProps}>
+                  Бесплатный пробный урок
+                </a>
+                <PrivacyLinks />
               </div>
 
               <EmailCopy />

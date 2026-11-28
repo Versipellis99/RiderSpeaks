@@ -1271,10 +1271,6 @@
   border-bottom: 1px solid var(--color-on-dark-line);
 }
 
-.price-list__cta {
-  margin-top: 32px;
-}
-
 /* На планшетах (до 1024px) прайс-лист по центру; на ПК слева, как раньше */
 @media (max-width: 1024px) {
   .price-list {
@@ -1303,20 +1299,38 @@
 
 .contacts__lead {
   margin-top: var(--space-sm);
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-sm);
 }
 
-/* Главная кнопка контактов: Telegram */
-.contacts__tg {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 40px;
+.contacts__trial {
+  display: grid;
+  gap: var(--space-sm);
+  justify-self: stretch;
+}
+
+.contacts__trial-button {
+  padding: 10px 40px;
   font-size: 20px;
 }
 
-/* Три строки с равными отступами 16px: Telegram, две соцсети в половину ширины, почта.
-   Ширину колонки задаёт кнопка Telegram */
+.privacy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-xs);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.privacy-links a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.contacts__trial .privacy-links {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .contacts__actions {
   display: grid;
   justify-items: start;
@@ -1325,14 +1339,10 @@
   max-width: 100%;
 }
 
-.contacts__tg {
-  justify-self: stretch;
-}
-
 .contacts__socials {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-sm);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
   justify-self: stretch;
 }
 
@@ -1467,10 +1477,6 @@
     font-size: 14px;
   }
 
-  .price-list__cta {
-    width: 100%;
-  }
-
   /* Телефон: заголовок и фото в одной строке, ниже кнопка, ссылки и блог во всю ширину */
   .contacts__panel {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -1478,7 +1484,7 @@
       'head photo'
       'actions actions'
       'blog blog';
-    gap: var(--space-md) var(--space-sm);
+    gap: var(--space-sm);
     align-items: end;
   }
 
@@ -1511,15 +1517,19 @@
     width: 100%;
   }
 
-  .contacts__tg {
-    justify-content: center;
+  .contacts__trial-button.btn {
     padding-inline: 20px;
+  }
+
+  .contacts__social.btn {
+    padding-inline: 4px;
+    font-size: 15px;
   }
 
   .contacts__blog {
     grid-area: blog;
     justify-self: start;
-    margin-top: 0;
+    margin-top: var(--space-xs);
   }
 
   .btn {
@@ -1826,6 +1836,14 @@
   font-size: 14px;
   line-height: 1.45;
   font-weight: 300;
+}
+
+.cookie .privacy-links {
+  font-size: 12px;
+}
+
+.cookie .privacy-links :focus-visible {
+  outline-color: var(--color-on-dark);
 }
 
 .cookie__actions {

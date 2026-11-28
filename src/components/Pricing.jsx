@@ -77,7 +77,6 @@ export default function Pricing() {
               </ul>
             </div>
           ))}
-          <a className="btn btn-primary price-list__cta" href="#contacts">Бесплатный пробный урок</a>
         </div>
       </div>
     </section>
