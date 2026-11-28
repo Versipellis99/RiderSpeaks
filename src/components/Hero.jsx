@@ -10,7 +10,7 @@ const NAV = [
   { href: '#contacts', label: 'Контакты' },
 ]
 
-export default function Hero() {
+export default function Hero({ onOpenTrialForm }) {
   // На телефоне и планшете меню прячется за кнопкой-бургером; на ПК (от 961px) видно сразу
   const [open, setOpen] = useState(false)
   const barRef = useRef(null)
@@ -77,7 +77,9 @@ export default function Hero() {
             и вывода ваших продуктов на международный рынок
           </p>
           <div className="hero__actions">
-            <a className="btn btn--light" href="#contacts">Бесплатный пробный урок</a>
+            <button type="button" className="btn btn--light" aria-haspopup="dialog" onClick={onOpenTrialForm}>
+              Бесплатный пробный урок
+            </button>
             <a className="btn btn--ghost-light" href="#pricing">Узнать стоимость</a>
           </div>
         </div>

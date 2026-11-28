@@ -13,6 +13,7 @@ import Pricing from './components/Pricing.jsx'
 import Contacts from './components/Contacts.jsx'
 import Footer from './components/Footer.jsx'
 import CookieNotice from './components/CookieNotice.jsx'
+import TrialForm from './components/TrialForm.jsx'
 
 // Переходы по якорям (#contacts, #pricing...) одинаково на ПК и на тач-устройствах.
 // onJump(y) вызывается, когда переход ведёт вниз по кнопке в «Контакты» или по пункту меню:
@@ -85,6 +86,7 @@ function useRevealOnScroll() {
 export default function App() {
   // Откуда нажали кнопку, которая увела в «Контакты» (позиция прокрутки), или null
   const [backY, setBackY] = useState(null)
+  const [trialFormOpen, setTrialFormOpen] = useState(false)
   const leftOrigin = useRef(false)
 
   useRevealOnScroll()
@@ -116,11 +118,13 @@ export default function App() {
     setBackY(null)
   }
 
+  const openTrialForm = () => setTrialFormOpen(true)
+
   return (
     <>
       <BackButton visible={backY !== null} onClick={goBack} />
       <main>
-        <Hero />
+        <Hero onOpenTrialForm={openTrialForm} />
         <Problems />
         <About />
         <Services />
@@ -130,10 +134,11 @@ export default function App() {
         <Results />
         <Dictionary />
         <Pricing />
-        <Contacts />
+        <Contacts onOpenTrialForm={openTrialForm} />
       </main>
       <Footer />
       <CookieNotice />
+      <TrialForm open={trialFormOpen} onClose={() => setTrialFormOpen(false)} />
     </>
   )
 }

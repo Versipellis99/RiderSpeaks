@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import footerPhoto from '../assets/media/footer-photo.webp'
 import PrivacyLinks from './PrivacyLinks.jsx'
 
-const TRIAL_FORM = 'https://forms.yandex.ru/u/69660dfe95add5214ee1d10f'
 const EMAIL = 'dariaborisovattc@gmail.com'
 
 // Копирование в буфер. navigator.clipboard работает только по https и на localhost,
@@ -59,7 +58,7 @@ const SOCIALS = [
 
 const externalProps = { target: '_blank', rel: 'noopener noreferrer' }
 
-export default function Contacts() {
+export default function Contacts({ onOpenTrialForm }) {
   return (
     <section className="section" id="contacts">
       <div className="container">
@@ -81,9 +80,9 @@ export default function Contacts() {
               </div>
 
               <div className="contacts__trial">
-                <a className="btn btn-primary contacts__trial-button" href={TRIAL_FORM} {...externalProps}>
+                <button type="button" className="btn btn-primary contacts__trial-button" aria-haspopup="dialog" onClick={onOpenTrialForm}>
                   Бесплатный пробный урок
-                </a>
+                </button>
                 <PrivacyLinks />
               </div>
 
